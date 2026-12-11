@@ -1,0 +1,10 @@
+{
+    "schemaVersion": 1,
+    "id": "simpledeathbans_test",
+    "version": "1.0.0",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-gametest": ["com.simpledeathbans.BanLoginGameTest"],
+        "fabric-client-gametest": ["com.simpledeathbans.DeathBanGameTest"]
+    }
+}

@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-1. **Java 21 JDK** - Required for Minecraft 1.21+
+1. **Java 25 JDK** for Minecraft 26.x and **Java 21 JDK** for the older 1.21.x targets.
 2. **Gradle** - Either installed globally or use the wrapper
 
 ## Multi-Version Build System
@@ -11,6 +11,7 @@ This project uses **Stonecutter** for multi-version builds, supporting:
 - Minecraft 1.21.9
 - Minecraft 1.21.10
 - Minecraft 1.21.11
+- Minecraft 26.1, 26.2, 26.3 and 26.4
 
 ### Project Structure
 ```
@@ -19,7 +20,8 @@ SimpleDeathBans/
 ├── versions/
 │   ├── 1.21.9/gradle.properties
 │   ├── 1.21.10/gradle.properties
-│   └── 1.21.11/gradle.properties
+│   ├── 1.21.11/gradle.properties
+│   └── 26.1/ … 26.4/    # Each has its own gradle.properties
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── stonecutter.gradle.kts
@@ -36,7 +38,7 @@ SimpleDeathBans/
 ./gradlew build
 ```
 
-This builds JARs for all three supported versions.
+This builds JARs for all supported versions.
 
 ### Build Specific Version
 ```bash
@@ -49,16 +51,16 @@ This builds JARs for all three supported versions.
 ```bash
 .\gradlew buildAndCollect
 ```
-Outputs all JARs to `build/libs/1.0.0/`
+Outputs all JARs to `build/libs/<mod-version>/`
 
 ## Running in Development
 
 ```bash
-# Start Minecraft client (uses active version - currently 1.21.11)
-.\gradlew runClient
+# Start a Minecraft 26.4 development client
+.\gradlew :26.4:runClient
 
 # Start Minecraft server
-.\gradlew runServer
+.\gradlew :26.4:runServer
 ```
 
 ### Switching Active Development Version
@@ -74,10 +76,7 @@ stonecutter active "1.21.9"  // Change this line
 
 ## Output
 
-Built JARs are located at:
-- `versions/1.21.9/build/libs/simpledeathbans-1.0.0+1.21.9.jar`
-- `versions/1.21.10/build/libs/simpledeathbans-1.0.0+1.21.10.jar`
-- `versions/1.21.11/build/libs/simpledeathbans-1.0.0+1.21.11.jar`
+Each target writes its JARs to `versions/<minecraft-version>/build/libs/`. The installable JAR has the form `simpledeathbans-<mod-version>+<minecraft-version>.jar`.
 
 ## Setting Up Gradle Wrapper
 
@@ -117,7 +116,7 @@ Once the Gradle wrapper is set up:
 .\gradlew runClient
 
 # Start Minecraft server with the mod
-.\gradlew runServer
+.\gradlew :26.4:runServer
 ```
 
 ## Output

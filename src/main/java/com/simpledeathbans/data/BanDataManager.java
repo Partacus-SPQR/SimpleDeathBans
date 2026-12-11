@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import com.simpledeathbans.SimpleDeathBans;
+import com.simpledeathbans.network.SinglePlayerBanPayload;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
@@ -25,6 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class BanDataManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     
+    private final MinecraftServer server;
     private final Path dataPath;
     private final Map<UUID, BanEntry> activeBans = new ConcurrentHashMap<>();
     private final Map<UUID, Integer> tierHistory = new ConcurrentHashMap<>();
@@ -33,6 +36,7 @@ public class BanDataManager {
     private final Set<UUID> recentlyExpiredBans = Collections.newSetFromMap(new ConcurrentHashMap<>());
     
     public BanDataManager(MinecraftServer server) {
+        this.server = server;
         this.dataPath = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
             .resolve("simpledeathbans");
         load();
@@ -211,11 +215,21 @@ public class BanDataManager {
         BanEntry removed = activeBans.remove(playerId);
         if (removed != null) {
             save();
+            clearSingleplayerFreeze(playerId);
             return true;
         }
         return false;
     }
     
+    private void clearSingleplayerFreeze(UUID playerId) {
+        if (server.isSingleplayer()) {
+            ServerPlayer player = server.getPlayerList().getPlayer(playerId);
+            if (player != null) {
+                ServerPlayNetworking.send(player, new SinglePlayerBanPayload(0, 0, ""));
+            }
+        }
+    }
+
     /**
      * Unbans a player by name (for offline players).
      */
@@ -227,12 +241,7 @@ public class BanDataManager {
                 break;
             }
         }
-        if (toRemove != null) {
-            activeBans.remove(toRemove);
-            save();
-            return true;
-        }
-        return false;
+        return toRemove != null && unbanPlayer(toRemove);
     }
     
     /**
@@ -261,6 +270,7 @@ public class BanDataManager {
      * Clears all active bans (admin command).
      */
     public void clearAllBans() {
+        activeBans.keySet().forEach(this::clearSingleplayerFreeze);
         activeBans.clear();
         save();
     }

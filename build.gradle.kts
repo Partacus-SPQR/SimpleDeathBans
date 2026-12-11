@@ -68,13 +68,17 @@ java {
 tasks {
     processResources {
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        exclude("assets/**/TEXTURE_README.md")
         inputs.property("id", project.property("mod.id"))
         inputs.property("name", project.property("mod.name"))
         inputs.property("version", project.property("mod.version"))
         inputs.property("minecraft", project.property("mod.mc_dep"))
         inputs.property("java_version", javaVersion)
 
+        val minimumLoader = if (stonecutter.current.version in setOf("26.3", "26.4")) project.property("deps.fabric_loader") else "0.18.0"
+        inputs.property("minimumLoader", minimumLoader)
         val props = mapOf(
+            "minimumLoader" to minimumLoader,
             "id" to project.property("mod.id"),
             "name" to project.property("mod.name"),
             "version" to project.property("mod.version"),
@@ -95,7 +99,7 @@ tasks {
         if (isUnobfuscated) {
             from(jar.map { it.archiveFile })
         } else {
-            from(named("remapJar").map { (it as Jar).archiveFile }, named("remapSourcesJar").map { (it as Jar).archiveFile })
+            from(named("remapJar"), named("remapSourcesJar"))
         }
         into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
         dependsOn("build")
@@ -103,5 +107,15 @@ tasks {
     
     compileJava {
         options.release = javaVersion
+    }
+}
+
+if (stonecutter.current.version in setOf("26.2", "26.3", "26.4")) {
+    fabricApi.configureTests {
+        createSourceSet = true
+        modId = "simpledeathbans_test"
+        enableGameTests = true
+        enableClientGameTests = true
+        clearRunDirectory = false
     }
 }

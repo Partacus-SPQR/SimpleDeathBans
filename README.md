@@ -1,21 +1,24 @@
 # Simple Death Bans
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.9--26.2-green)](https://minecraft.net)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.9--26.4-green)](https://minecraft.net)
 [![Fabric](https://img.shields.io/badge/Mod%20Loader-Fabric-blue)](https://fabricmc.net)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.4.0-orange)](https://modrinth.com/project/simpledeathbans)
+[![Version](https://img.shields.io/badge/Version-1.6.0-orange)](https://modrinth.com/project/simpledeathbans)
 
 A hardcore survival Fabric mod featuring a progressive banning system with Soul Links, Mercy Cooldowns, and Resurrection Rituals.
 
 **Author:** Partacus-SPQR  
-**Source:** [GitHub](https://github.com/Partacus-SPQR/SimpleDeathBans)  
+**Source:** [GitHub](https://github.com/Partacus-SPQR/SimpleDeathBan)
+
 **Download:** [Modrinth](https://modrinth.com/project/simpledeathbans)
 
 ## Version Compatibility
 
 | Minecraft | Mod Version | Fabric Loader | Fabric API | Cloth Config | ModMenu |
 |-----------|-------------|---------------|------------|--------------|---------|
-| **26.2** *(Latest)* | 1.4.0 | ≥0.18.2 | ≥0.153.0 | N/A | ≥20.0.0 |
+| **26.4** | 1.6.0 | ≥0.20.1 | 0.169.3+26.4 | N/A | 22.0.0-rc.1 |
+| 26.3 | 1.5.0 | ≥0.20.1 | 0.169.0+26.3 | N/A | 21.0.3 |
+| 26.2 | 1.4.0 | ≥0.18.2 | ≥0.153.0 | N/A | 20.0.0-beta.4 |
 | 26.1 | 1.4.0 | ≥0.18.2 | ≥0.144.3 | N/A | ≥18.0.0 |
 | 1.21.11 | 1.4.0 | ≥0.18.2 | ≥0.139.5 | ≥21.11.150 | ≥17.0.0 |
 | 1.21.10 | 1.4.0 | ≥0.18.2 | ≥0.138.3 | ≥20.0.149 | ≥16.0.0 |
@@ -302,16 +305,15 @@ Use `/sdb unban <name>` with cheats enabled to self-unban in single-player.
 # Build all versions
 ./gradlew build
 
-# Build specific version
-./gradlew :1.21.11:build
-./gradlew :1.21.10:build
-./gradlew :1.21.9:build
+# Build and collect the three latest targets
+./gradlew :26.2:buildAndCollect :26.3:buildAndCollect :26.4:buildAndCollect
+
+# Check multiplayer login enforcement and single-player death bans
+./gradlew :26.2:runGameTest :26.3:runGameTest :26.4:runGameTest
+./gradlew :26.2:runClientGameTest :26.3:runClientGameTest :26.4:runClientGameTest
 ```
 
-Output JARs will be in:
-- `versions/1.21.11/build/libs/simpledeathbans-1.4.0+1.21.11.jar`
-- `versions/1.21.10/build/libs/simpledeathbans-1.4.0+1.21.10.jar`
-- `versions/1.21.9/build/libs/simpledeathbans-1.4.0+1.21.9.jar`
+The collected release JARs are in `build/libs/<mod-version>/`. Use Java 25 for Minecraft 26.x.
 
 ## License
 

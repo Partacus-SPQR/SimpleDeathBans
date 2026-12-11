@@ -1,6 +1,7 @@
 package com.simpledeathbans.mixin.client;
 
 import com.simpledeathbans.client.SinglePlayerBanHandler;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
@@ -23,22 +24,17 @@ public class KeyboardMixin {
     @Shadow @Final private Minecraft minecraft;
     
     @Inject(method = "keyPress", at = @At("HEAD"), cancellable = true)
-    private void onKeyPress(long window, int key, KeyEvent keyInput, CallbackInfo ci) {
+    private void onKeyPress(long window, int action, KeyEvent keyInput, CallbackInfo ci) {
         // Only block in single-player when banned
         if (minecraft.hasSingleplayerServer() && SinglePlayerBanHandler.isBanned()) {
-            // Allow these keys for menu/chat access:
-            // GLFW_KEY_ESCAPE = 256 (pause menu)
-            // GLFW_KEY_F3 = 292 (debug menu)
-            // GLFW_KEY_T = 84 (chat)
-            // GLFW_KEY_SLASH = 47 (command)
-            // GLFW_KEY_ENTER = 257 (send chat)
-            // Also allow if a screen is open (like chat screen)
             if (ScreenCompat.current(minecraft) != null) {
                 // Allow all input in screens (needed for typing in chat)
                 return;
             }
             
-            if (key != 256 && key != 292 && key != 84 && key != 47 && key != 257) {
+            int key = keyInput.key();
+            if (key != InputConstants.KEY_ESCAPE && key != InputConstants.KEY_F3 && key != InputConstants.KEY_T
+                    && key != InputConstants.KEY_SLASH && key != InputConstants.KEY_RETURN) {
                 ci.cancel();
             }
         }

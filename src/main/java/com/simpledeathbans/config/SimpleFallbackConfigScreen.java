@@ -1053,14 +1053,24 @@ public class SimpleFallbackConfigScreen extends Screen {
     
     @Override
     //? if >=26.1 {
+    //? if >=26.4 {
+    /*public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();*/
+    //?} else {
     public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    //?}
         context.fill(0, 0, this.width, this.height, 0xC0101010);
         int viewportTop = HEADER_HEIGHT;
         for (ScrollableWidget sw : scrollableWidgets) {
             int newY = viewportTop + sw.originalY - scrollOffset;
             sw.widget.setY(newY);
             boolean visible = newY >= viewportTop - 20 && newY < this.height - FOOTER_HEIGHT;
+            //? if >=26.4 {
+            /*sw.widget.setVisible(visible);*/
+            //?} else {
             sw.widget.visible = visible;
+            //?}
         }
         context.centeredText(this.font, this.title, this.width / 2, 12, 0xFFFFFF);
         if (!canEdit) {
@@ -1073,13 +1083,21 @@ public class SimpleFallbackConfigScreen extends Screen {
         int sectionX = centerX - WIDGET_WIDTH / 2 - RESET_BTN_WIDTH / 2;
         context.enableScissor(0, HEADER_HEIGHT, this.width, this.height - FOOTER_HEIGHT);
         for (ScrollableWidget sw : scrollableWidgets) {
+            //? if >=26.4 {
+            /*sw.widget.extractRenderState(context);*/
+            //?} else {
             if (sw.widget.visible) {
                 sw.widget.extractRenderState(context, mouseX, mouseY, delta);
             }
+            //?}
         }
         context.disableScissor();
         for (AbstractWidget btn : footerButtons) {
+            //? if >=26.4 {
+            /*btn.extractRenderState(context);*/
+            //?} else {
             btn.extractRenderState(context, mouseX, mouseY, delta);
+            //?}
         }
         if (maxScroll > 0) {
             int scrollbarX = this.width - SCROLLBAR_WIDTH - 4;

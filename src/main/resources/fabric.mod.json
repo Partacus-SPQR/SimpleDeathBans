@@ -7,7 +7,7 @@
     "authors": ["Partacus-SPQR"],
     "contact": {
         "homepage": "https://modrinth.com/project/simpledeathbans",
-        "sources": "https://github.com/Partacus-SPQR/SimpleDeathBans"
+        "sources": "https://github.com/Partacus-SPQR/SimpleDeathBan"
     },
     "license": "MIT",
     "icon": "assets/simpledeathbans/icon.png",
@@ -21,7 +21,7 @@
         "simpledeathbans.mixins.json"
     ],
     "depends": {
-        "fabricloader": ">=0.18.0",
+        "fabricloader": ">=${minimumLoader}",
         "minecraft": "${minecraft}",
         "java": ">=${java_version}",
         "fabric-api": "*"

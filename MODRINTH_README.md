@@ -88,7 +88,7 @@ All commands require **OP Level 4**. Alias: `/sdb`
 ## Dependencies
 
 **Required:**
-- Fabric Loader ≥0.18.2
+- Fabric Loader ≥0.20.1 for Minecraft 26.3 and 26.4, or ≥0.18.2 for earlier builds
 - Fabric API
 
 **Optional (Recommended):**
@@ -99,7 +99,10 @@ All commands require **OP Level 4**. Alias: `/sdb`
 
 | Minecraft | Fabric API | Cloth Config | ModMenu |
 |-----------|------------|--------------|---------|
-| **26.1** | ≥0.144.3 | N/A | ≥18.0.0 |
+| **26.4** | 0.169.3+26.4 | N/A | 22.0.0-rc.1 |
+| 26.3 | 0.169.0+26.3 | N/A | 21.0.3 |
+| 26.2 | 0.153.0+26.2 | N/A | 20.0.0-beta.4 |
+| 26.1 | ≥0.144.3 | N/A | ≥18.0.0 |
 | 1.21.11 | ≥0.139.5 | ≥21.11.150 | ≥17.0.0 |
 | 1.21.10 | ≥0.138.3 | ≥20.0.149 | ≥16.0.0 |
 | 1.21.9 | ≥0.134.0 | ≥20.0.149 | ≥16.0.0 |

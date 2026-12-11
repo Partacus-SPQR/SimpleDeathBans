@@ -4,7 +4,6 @@ import com.simpledeathbans.client.SinglePlayerBanHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import com.simpledeathbans.compat.ScreenCompat;
-import net.minecraft.client.input.MouseButtonInfo;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -25,7 +24,7 @@ public class MouseMixin {
      * Block mouse button clicks when banned (unless in a screen).
      */
     @Inject(method = "onButton", at = @At("HEAD"), cancellable = true)
-    private void onMouseButton(long window, MouseButtonInfo mouseInput, int action, CallbackInfo ci) {
+    private void onMouseButton(CallbackInfo ci) {
         if (minecraft.hasSingleplayerServer() && SinglePlayerBanHandler.isBanned() && ScreenCompat.current(minecraft) == null) {
             ci.cancel();
         }
@@ -35,7 +34,7 @@ public class MouseMixin {
      * Block mouse movement (camera rotation) when banned (unless in a screen).
      */
     @Inject(method = "onMove", at = @At("HEAD"), cancellable = true)
-    private void onCursorPos(long window, double x, double y, CallbackInfo ci) {
+    private void onCursorPos(CallbackInfo ci) {
         if (minecraft.hasSingleplayerServer() && SinglePlayerBanHandler.isBanned() && ScreenCompat.current(minecraft) == null) {
             ci.cancel();
         }
@@ -45,7 +44,7 @@ public class MouseMixin {
      * Block scroll wheel when banned (unless in a screen).
      */
     @Inject(method = "onScroll", at = @At("HEAD"), cancellable = true)
-    private void onMouseScroll(long window, double horizontal, double vertical, CallbackInfo ci) {
+    private void onMouseScroll(CallbackInfo ci) {
         if (minecraft.hasSingleplayerServer() && SinglePlayerBanHandler.isBanned() && ScreenCompat.current(minecraft) == null) {
             ci.cancel();
         }

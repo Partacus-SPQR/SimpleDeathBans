@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-11
+
+- Added a Fabric build for Minecraft 26.4. The ban overlay and configuration screen use the updated GUI rendering API.
+- Updated command registration for 26.4 so worlds load with the mod installed and both `/simpledeathbans` and `/sdb` retain their level-four operator requirement.
+
+## [1.5.0] - 2026-12-11
+
+- Added a Fabric build for Minecraft 26.3. The unbound configuration shortcut and frozen-player input handling now use Minecraft's key codes across the input backend change.
+- The 26.2, 26.3 and 26.4 builds allow menu and chat keys during a freeze. Unbanning the player also clears their single-player freeze and its saved timer while preserving the death tier.
+- Restored the missing model that displays the Void Crystal Totem’s existing texture.
+
 ## [1.4.0] - 2026-06-25
 
 ### Added

@@ -1,6 +1,15 @@
 package com.simpledeathbans.command;
 
 import com.mojang.brigadier.Command;
+//? if >=26.4 {
+/*import static net.minecraft.commands.arguments.IntegerArgument.integer;
+import static net.minecraft.commands.arguments.StringArgument.word;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;*/
+//?} else {
+import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+import static com.mojang.brigadier.arguments.StringArgumentType.word;
+//?}
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -41,13 +50,18 @@ public class ModCommands {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             // Main command: /simpledeathbans
+            //? if >=26.4 {
+            /*var owner = Commands.<CommandSourceStack>hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER));*/
+            //?} else {
+            java.util.function.Predicate<CommandSourceStack> owner = ModCommands::hasOperatorPermission;
+            //?}
             var mainCommand = Commands.literal("simpledeathbans")
-                .requires(ModCommands::hasOperatorPermission)
+                .requires(owner)
                 .then(Commands.literal("reload")
                     .executes(ModCommands::reloadConfig))
                 .then(Commands.literal("settier")
                     .then(Commands.argument("player", EntityArgument.player())
-                        .then(Commands.argument("tier", IntegerArgumentType.integer(0, 100))
+                        .then(Commands.argument("tier", integer(0, 100))
                             .executes(ModCommands::setTier))))
                 .then(Commands.literal("gettier")
                     .then(Commands.argument("player", EntityArgument.player())
@@ -56,7 +70,7 @@ public class ModCommands {
                     .then(Commands.argument("player", EntityArgument.player())
                         .executes(ModCommands::unbanPlayer)))
                 .then(Commands.literal("unbanbyname")
-                    .then(Commands.argument("playername", StringArgumentType.word())
+                    .then(Commands.argument("playername", word())
                         .executes(ModCommands::unbanPlayerByName)))
                 .then(Commands.literal("clearbans")
                     .executes(ModCommands::clearAllBans))
@@ -85,7 +99,7 @@ public class ModCommands {
             
             // Alias: /sdb
             dispatcher.register(Commands.literal("sdb")
-                .requires(ModCommands::hasOperatorPermission)
+                .requires(owner)
                 .redirect(dispatcher.getRoot().getChild("simpledeathbans"))
             );
         });

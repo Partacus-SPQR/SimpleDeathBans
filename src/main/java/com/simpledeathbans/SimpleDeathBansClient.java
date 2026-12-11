@@ -25,7 +25,7 @@ import net.minecraft.resources.Identifier;
 //?} else {
 /*import net.minecraft.resources.ResourceLocation;*/
 //?}
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -50,17 +50,17 @@ public class SimpleDeathBansClient implements ClientModInitializer {
         LOGGER.info("Initializing Simple Death Bans Client");
         
         // Register keybindings
-        // Keybinding is unbound by default (GLFW_KEY_UNKNOWN) - users can set their own in Controls
+        // Keybinding is unbound by default - users can set their own in Controls
         //? if >=26.1 {
         openConfigKeyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.simpledeathbans.config",
-                GLFW.GLFW_KEY_UNKNOWN, // Unbound by default
+                InputConstants.UNKNOWN.getValue(), // Unbound by default
                 SIMPLEDEATHBANS_CATEGORY
         ));
         //?} else {
         /*openConfigKeyBinding = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.simpledeathbans.config",
-                GLFW.GLFW_KEY_UNKNOWN, // Unbound by default
+                InputConstants.UNKNOWN.getValue(), // Unbound by default
                 SIMPLEDEATHBANS_CATEGORY
         ));*/
         //?}
@@ -80,6 +80,10 @@ public class SimpleDeathBansClient implements ClientModInitializer {
         
         // Register handler for single-player ban payload
         ClientPlayNetworking.registerGlobalReceiver(SinglePlayerBanPayload.ID, (payload, context) -> {
+            if (payload.banDurationMs() == 0) {
+                SinglePlayerBanHandler.clearBan();
+                return;
+            }
             LOGGER.info("Received single-player ban notification - tier: {}, duration: {}ms, formatted: {}", 
                 payload.banTier(), payload.banDurationMs(), payload.timeFormatted());
             
@@ -108,7 +112,11 @@ public class SimpleDeathBansClient implements ClientModInitializer {
         
         // Register HUD render callback to draw the ban overlay
         //? if >=26.1 {
+        //? if >=26.4 {
+        /*HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "ban_overlay"), context -> {*/
+        //?} else {
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "ban_overlay"), (context, tickCounter) -> {
+        //?}
             Minecraft client = Minecraft.getInstance();
             if (client.hasSingleplayerServer() && SinglePlayerBanHandler.isBannedRaw()) {
                 int screenWidth = client.getWindow().getGuiScaledWidth();
