@@ -8,7 +8,7 @@
 A hardcore survival Fabric mod featuring a progressive banning system with Soul Links, Mercy Cooldowns, and Resurrection Rituals.
 
 **Author:** Partacus-SPQR  
-**Source:** [GitHub](https://github.com/Partacus-SPQR/SimpleDeathBan)
+**Source:** [GitHub](https://github.com/Partacus-SPQR/SimpleDeathBans)
 
 **Download:** [Modrinth](https://modrinth.com/project/simpledeathbans)
 
